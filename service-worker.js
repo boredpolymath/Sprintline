@@ -6,7 +6,7 @@ const cacheName = cachePrefix + release;
 const home = new URL('./', scope).href;
 const entry = new URL('index.html', scope).href;
 const assets = new Set([
-  'index.html',
+  'index.html', 'analytics.js', 'analytics.css',
   'styles.css',
   'workspace-data.js',
   'workspace-store.js',
