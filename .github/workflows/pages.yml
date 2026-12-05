@@ -3,10 +3,12 @@ name: Deploy Sprintline
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -20,8 +22,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --test
+      - run: node --check app.js && node --test
       - uses: actions/configure-pages@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - name: Package static site
         run: |
           mkdir -p _site/assets/icons/sprintline
@@ -30,10 +33,12 @@ jobs:
           cp assets/icons/sprintline/{favicon.ico,apple-touch-icon.png,icon-192.png,icon-512.png} _site/assets/icons/sprintline/
           sed "s/'local-dev'/'${GITHUB_SHA}'/" service-worker.js > _site/service-worker.js
       - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: _site
 
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
