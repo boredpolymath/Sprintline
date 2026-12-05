@@ -18,7 +18,7 @@ Sprintline is a personal workspace for scheduling focused coding sessions, conne
 
 ## Your workspace stays in your browser
 
-Sprintline uses browser storage for projects, tasks, schedules, and usage readings. Use **Settings → Export JSON** to keep a backup. **Import JSON** restores that backup or moves it to another browser or device.
+Sprintline uses browser storage for projects, tasks, schedules, and usage readings. Use **Settings → Export JSON** to keep a backup. **Import JSON** restores backups up to 25 MiB or moves them to another browser or device.
 
 ## Contributing
 

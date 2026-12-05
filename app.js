@@ -1,3 +1,4 @@
+const backupLimitMiB = 25;
 const icons = {
   terminal: '<path d="m4 6 5 6-5 6m9 0h7"/>',
   overview: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
@@ -197,9 +198,16 @@ async function reviewBackup(control) {
     input.focus();
     return;
   }
+  const file = input.files[0];
+  if (file.size > backupLimitMiB * 1024 * 1024) {
+    error.textContent = `Choose a JSON backup of ${backupLimitMiB} MiB or less.`;
+    input.focus();
+    return;
+  }
+  error.textContent = '';
   control.disabled = true;
   try {
-    const data = workspaceData.readBackup(await input.files[0].text(), workspaceStore.schemaVersion);
+    const data = workspaceData.readBackup(await file.text(), workspaceStore.schemaVersion);
     if (!dialog.open || !form.isConnected) return;
     const count = (items, name) => `${items.length} ${name}${items.length === 1 ? '' : 's'}`;
     const summary = [count(data.projects, 'project'), count(data.sprints, 'sprint'), count(data.tasks, 'task'), count(data.usageTools, 'tool')].join(' · ');
